@@ -1,308 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subhodip Shee | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subhodip Shee | Full-stack and AI engineer</title>
+  <meta name="description" content="Subhodip Shee is a full-stack software engineer in Kolkata who builds business systems and AI products with Node.js, React and Python.">
+
+  <!-- Preview shown when the link is shared on LinkedIn, WhatsApp, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Subhodip Shee | Full-stack and AI engineer">
+  <meta property="og:description" content="Full-stack apps and AI products, built end to end.">
+  <meta property="og:url" content="https://subhodipshee.github.io/Portfolio_3.0/">
+  <meta property="og:image" content="https://subhodipshee.github.io/Portfolio_3.0/images/safe-ai-gateway.jpg">
+
+  <!-- Use the visitor's saved light/dark choice before the page appears -->
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="dark">
-    <header>
-        <nav class="navbar">
-            <a href="#hero" class="home-icon"><i class="fas fa-home"></i></a>
-            <ul class="nav-links">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education & Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <div class="theme-switch" id="theme-toggle">
-                    <i class="fas fa-moon"></i>
-                </div>
-                <div class="menu-btn" id="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
-        </nav>
-    </header>
+<body>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero">
-            <div class="hero-content">
-                <div class="hero-image">
-                    <img src="subh17.png" alt="Subhodip Shee" id="profile-img">
-                </div>
-                <div class="hero-text">
-                    <p class="greeting">Hi, I'm</p>
-                    <h1>Subhodip Shee</h1>
-                    <h2 class="gradient-text">Software Developer</h2>
-                    <div class="hero-btns">
-                        <a href="https://docs.google.com/document/d/1-hbudMeqXSRfUhA_bV7nREIl4GKih0A0L1slqxeV0JI/edit?usp=sharing" class="btn-outline">Download CV</a>
-                        <a href="mailto:starkroger346@gmail.com" class="btn-outline">Contact</a>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/SubhodipShee"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/subhodip-shee-a979b722b/"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <!-- ==================== MENU ==================== -->
+  <header>
+    <nav class="menu" aria-label="Main menu">
+      <a class="menu-name" href="#top">Subhodip Shee</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <button id="theme-button" class="theme-button" type="button" aria-label="Switch between light and dark"></button>
+      <a class="menu-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-        <!-- About Section -->
-        <section id="about" class="about">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    
-                    
-                    <p>Hey! I'm Subhodip ,
-                        Software Developer based in India
+  <main id="top">
 
-                        Backend-focused Software Engineer with experience in building scalable web applications, cloud-based systems, and AI-driven solutions using Node.js, Express.js, React, and MongoDB.
-
-                        I completed the Wipro Talent Next Program (Full Stack Development), gaining hands-on experience with real-world projects, SDLC practices, testing, and debugging.
-
-                        I built a high-performance, full-stack career development application integrating Google Gemini (Generative AI), designed to bridge the gap between technical skills and professional presentation through intelligent interaction.
-                        
-                        My work also includes a full-stack e-commerce platform, a movie recommendation system, and FinoSpark AI — an AI-powered personal finance platform recognized among the Top 10% projects at Mumbai Hacks 2025 for innovation and technical implementation.
-                         
-
-                        I also have experience in software testing, ensuring reliable and well-structured applications. I continuously explore Backend Development, Cloud, and AI to build impactful solutions.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- skills section -->
-        <section class="skills" id="skills">
-            <h2 class="section-title">Tech Stack</h2>
-            
-            <div class="skills-container">
-                <div class="skill-box">
-                    <i class="fa-solid fa-terminal"></i>
-                    <h3>Programming Languages</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">Javascript</span>
-                        <span class="skill-item">Bash</span>
-
-                        
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <i class="fas fa-code"></i>
-                    <h3>Frontend</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">HTML</span>
-                        <span class="skill-item">CSS</span>
-                        <span class="skill-item">SCSS</span>
-                        <span class="skill-item">Tailwind</span>
-                        <span class="skill-item">React.js</span>
-                        
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <i class="fas fa-server"></i>
-                    <h3>Backend</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Node.js</span>
-                        <span class="skill-item">Express.js</span>
-                        <span class="skill-item">MongoDB</span>
-                        <span class="skill-item">MySQL</span>
-                        <span class="skill-item">RESTful APIs</span>
-
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <i class="fa-solid fa-code-branch"></i>
-                    <h3>Version Control</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Git</span>
-                        <span class="skill-item">GitHub</span>
-                        <span class="skill-item">Vs Code</span>
-
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <i class="fas fa-tools"></i>
-                    <h3>Tools & Others</h3>
-                    <div class="skill-list">
-                        
-                        <span class="skill-item">Postman</span>
-                        <span class="skill-item">Netlify</span>
-                        <span class="skill-item">Render</span>
-                        
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <p class="subtitle">SELECTED WORKS</p>
-            <h2 class="section-title">Recent Projects</h2>
-            <p class="section-desc">A collection of high-performance applications focused on clean code, intuitive UX, and modern engineering standards.</p>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="web1.png" alt="LensLumin">
-                    </div>
-                    <div class="project-info">
-                        <h3>InterviewPrep Ai</h3>
-                        <p>- a high-performance, full-stack application that represents the next generation of career development tools. By integrating the state-of-the-art Google Gemini model, GenAi revolutionizes how candidates prepare for interviews, bridging the gap between raw skills and professional presentation.</p>
-                        <div class="project-btns">
-                            <a href="https://interviewtrained.netlify.app/" class="btn-sm">Live Demo</a>
-                            <a href="https://github.com/SubhodipShee/Gen-Ai" class="btn-sm">Github Repo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="web2.png" alt="Project Beta">
-                    </div>
-                    <div class="project-info">
-                        <h3>Finospark Ai</h3>
-                        <p>-a cutting-edge personal finance cockpit that leverages Google Gemini to transform how users track, analyze, and optimize their financial life.
-                            🏆 Recognized among the Top 10% projects at Mumbai Hacks 2025 for innovation, technical implementation, and real-world usability.
-                        </p>
-                        <div class="project-btns">
-                            <a href="https://finospark-finance.onrender.com" class="btn-sm">Live Demo</a>
-                            <a href="https://github.com/SubhodipShee/FinoSparkAi" class="btn-sm">Github Repo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="web3.png" alt="Project Gamma">
-                    </div>
-                    <div class="project-info">
-                        <h3>Electroplaza</h3>
-                        <p>- a full-stack e-commerce website for electronics, built with the MERN stack (MongoDB, Express.js, React, Node.js).
-                            It provides a smooth shopping experience for users and a powerful admin panel for managing products.
-                        </p>
-                        <div class="project-btns">
-                            <a href="https://e-commerce-frontend-xgf2.onrender.com" class="btn-sm">Live Demo</a>
-                            <a href="https://github.com/SubhodipShee/e-commerce" class="btn-sm">Github Repo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="web4.png" alt="Project Gamma">
-                    </div>
-                    <div class="project-info">
-                        <h3>Cineva</h3>
-                        <p>- a comprehensive movie recommendation system that leverages content-based filtering to provide personalized movie suggestions based on movie features like genres, cast, director, keywords, and production companies.</p>
-                        <div class="project-btns">
-                            <a href="https://cinevamovies.netlify.app/" class="btn-sm">Live Demo</a>
-                            <a href="https://github.com/Git-Tuhin/FInal-Year-Project-Movie-Recommender-Website-" class="btn-sm">Github Repo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="web5.png" alt="Project Gamma">
-                    </div>
-                    <div class="project-info">
-                        <h3>LensLumin</h3>
-                        <p>-a simple and useful website for Image search and download the image for own purpose</p>
-                        <div class="project-btns">
-                            <a href="https://subhodipshee.github.io/ImageSearch/" class="btn-sm">Live Demo</a>
-                            <a href="https://github.com/SubhodipShee/ImageSearch" class="btn-sm">Github Repo</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education & Experience Section -->
-        <section id="education" class="education">
-            <div class="education-grid">
-                <!-- Education -->
-                <div class="education-column">
-                    <h2 class="section-title left-align">Education</h2>
-                    <div class="education-items">
-                        <div class="education-item">
-                            <span class="education-date">2021 - 2025</span>
-                            <h3>B.Tech in Computer Science and Engineering</h3>
-                            <p class="education-org">Budge Budge Institute of Technology, Kolkata</p>
-                            <p>Specialized in Software Engineering and Web Development. Graduated with honors.</p>
-                        </div>
-                        
-                    </div>
-                </div>
-
-                <!-- Experience -->
-                <div class="education-column">
-                    <h2 class="section-title left-align">Experience</h2>
-                    <div class="education-items">
-                        <div class="education-item">
-                            <span class="education-date">July,2024 - Sept,2024</span>
-                            <h3>Full Stack Developement Apprenticeship</h3>
-                            <p class="education-org">Wipro Talent Next Program</p>
-                            <p>Completed Wipro TalentNext industrial training with hands-on experience in developing, testing, and optimizing web applications.</p>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="contact-header">
-                
-                <h2>Let's build something exceptional.</h2>
-                
-            </div>
-            <div class="contact-form-container">
-                <p class="get-in-touch">GET IN TOUCH</p>
-                <h3>Contact Me</h3>
-                <form action="https://formspree.io/f/xojygedb" method="POST" id="contact-form">
-                    <div class="input-group">
-                        <i class="far fa-envelope"></i>
-                        <input type="email" name="email" placeholder="example@email.com" required>
-                    </div>
-                    <button type="submit" class="btn-submit">Submit <i class="fas fa-arrow-right"></i></button>
-                </form>
-                <p class="response-time">Typically responds within 24 hours.</p>
-            </div>
-            <div class="contact-info-grid">
-                <div class="info-card">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h4>Location</h4>
-                    <p>Kolkata, West Bengal</p>
-                </div>
-                <div class="info-card">
-                    <i class="fas fa-calendar-check"></i>
-                    <h4>Availability</h4>
-                    <p>Currently open to freelance and full-time roles.</p>
-                </div>
-                <div class="info-card">
-                    <i class="fas fa-share-alt"></i>
-                    <h4>Socials</h4>
-                    <a href="https://www.linkedin.com/in/subhodip-shee-a979b722b/"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 All rights reserved. Built by Subhodip.</p>
-            <ul class="footer-links">
-                <li><a href="https://www.linkedin.com/in/subhodip-shee-a979b722b/">LINKEDIN</a></li>
-                <li><a href="https://github.com/SubhodipShee">GITHUB</a></li>
-                
-            </ul>
+    <!-- ==================== OPENING ==================== -->
+    <section class="hero">
+      <div>
+        <p class="lead">Hi, I'm Subhodip Shee.</p>
+        <h1>I build <span class="keep-together">full-stack</span> apps and AI products.</h1>
+        <p class="lead">Software engineer in Kolkata. I work end to end, from backend APIs and data pipelines to frontend interfaces, on live business systems and AI tools.</p>
+        <div class="links">
+          <a class="button" href="mailto:starkroger346@gmail.com">Email me</a>
+          <!-- CV: to use a PDF, put cv.pdf in this folder and change the link below to href="cv.pdf" -->
+          <a class="button button-quiet" href="https://docs.google.com/document/d/1-hbudMeqXSRfUhA_bV7nREIl4GKih0A0L1slqxeV0JI/edit?usp=sharing" target="_blank" rel="noopener">View CV</a>
+          <a class="text-link" href="https://github.com/SubhodipShee" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://www.linkedin.com/in/subhodip-shee-a979b722b/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-    </footer>
+        <p class="award"><strong>Top 10%</strong> of projects at Mumbai Hacks 2025, with FinoSpark AI</p>
+      </div>
 
-    <script src="script.js"></script>
+      <!-- Diagram of InterviewTrained. To use a picture instead, replace everything from <svg to </svg> with <img src="images/your-picture.jpg" alt="..."> -->
+      <figure class="diagram">
+        <svg viewBox="0 0 460 440" role="img" aria-label="InterviewTrained AI: a React web app calls a Node.js and Express API, which uses a MongoDB database, Google Gemini and Puppeteer for PDFs. Gemini's answers are checked with Zod before they are saved in the database.">
+          <g class="wire">
+            <path d="M230 72V130"/>
+            <path d="M170 192V220H75V250"/>
+            <path d="M230 192V250"/>
+            <path d="M290 192V220H385V250"/>
+            <path d="M230 312V370"/>
+            <path d="M165 401H75V312"/>
+          </g>
+          <g class="signal">
+            <path d="M230 72V130"/>
+            <path d="M170 192V220H75V250"/>
+            <path d="M230 192V250"/>
+            <path d="M290 192V220H385V250"/>
+            <path d="M230 312V370"/>
+            <path d="M165 401H75V312"/>
+          </g>
+          <g class="box">
+            <rect x="130" y="10" width="200" height="62" rx="12"/>
+            <rect x="130" y="130" width="200" height="62" rx="12"/>
+            <rect x="10" y="250" width="130" height="62" rx="12"/>
+            <rect class="box-ai" x="165" y="250" width="130" height="62" rx="12"/>
+            <rect x="320" y="250" width="130" height="62" rx="12"/>
+            <rect x="165" y="370" width="130" height="62" rx="12"/>
+          </g>
+          <g class="label">
+            <text x="230" y="37">Web app</text><text class="small" x="230" y="58">React.js</text>
+            <text x="230" y="157">REST API</text><text class="small" x="230" y="178">Node.js and Express.js</text>
+            <text x="75" y="277">Database</text><text class="small" x="75" y="298">MongoDB</text>
+            <text class="on-ai" x="230" y="277">AI</text><text class="small on-ai" x="230" y="298">Google Gemini</text>
+            <text x="385" y="277">PDFs</text><text class="small" x="385" y="298">Puppeteer</text>
+            <text x="230" y="397">AI check</text><text class="small" x="230" y="418">Zod</text>
+          </g>
+        </svg>
+        <figcaption>How InterviewTrained AI works. Every AI interview plan is checked before it is saved. <a href="project.html?id=interviewtrained">See the case study</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== PROJECTS (edit them in projects.js) ==================== -->
+    <section id="work">
+      <h2>Selected work</h2>
+      <div id="featured-projects"></div>
+
+      <h2 class="more-title">More projects</h2>
+      <div id="more-projects" class="cards"></div>
+
+      <noscript><p>Turn on JavaScript to see my projects here, or <a href="https://github.com/SubhodipShee">visit my GitHub</a>.</p></noscript>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="about">
+      <img class="photo" src="images/profile.png" alt="Subhodip Shee">
+      <div>
+        <h2>About me</h2>
+        <p class="lead">I turn complex requirements into working software, combining backend engineering, full-stack development and generative AI.</p>
+        <p>I look beyond single features and focus on how the whole system works together: APIs, databases, authentication, external services and AI workflows.</p>
+        <p>At Crystal Group I built internal systems for hiring and billing. In my own projects I build AI features that solve practical problems, and I keep strengthening my engineering fundamentals along the way.</p>
+
+        <!-- SKILLS: to add a skill, type it in the right line -->
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>JavaScript, Python, SQL</dd></div>
+          <div><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, JWT authentication, cookie-based sessions</dd></div>
+          <div><dt>AI</dt><dd>Google Gemini API, LLM integration, prompt engineering, structured output (JSON Schema, Zod)</dd></div>
+          <div><dt>AI tools</dt><dd>Claude Code, GitHub Copilot</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL (Supabase), MongoDB</dd></div>
+          <div><dt>Frontend</dt><dd>React.js, Next.js, HTML, CSS</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub Actions, Postman, Render, Netlify, Agile, OOP</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE AND EDUCATION ==================== -->
+    <section id="experience">
+      <h2>Experience and education</h2>
+
+      <!-- To add a job, copy one block from <article> to </article> -->
+      <article class="timeline-item">
+        <p class="date">July 2026 to December 2026</p>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="place">Crystal Group, Kolkata</p>
+          <ul>
+            <li><strong>Hiring platform:</strong> designed and built an applicant tracking system from start to finish, with two-stage management approvals and role-based access control. External interviewers and candidates join through secure, token-based links, with no account needed.</li>
+            <li><strong>Billing automation:</strong> built a system that turns warehouse movement data into ready-to-use billing documents. It applies complex contract rules automatically, including pricing that varies by unit of measure, and replaced dozens of manually maintained spreadsheets at each site.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <p class="date">July 2024 to September 2024</p>
+        <div>
+          <h3>Full Stack Developer Training</h3>
+          <p class="place">Wipro TalentNext Program</p>
+          <p>Built and tested web applications and REST services in an agile team, following standard development practices.</p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <p class="date">2021 to 2025</p>
+        <div>
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <p class="place">Budge Budge Institute of Technology, Kolkata</p>
+          <p>Specialized in software engineering and web development. Graduated with honors.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="contact">
+      <div>
+        <h2>Let's work together</h2>
+        <p class="lead">I'm open to full-time full-stack, backend and AI roles, and to freelance projects.</p>
+        <p>I usually reply within 24 hours.</p>
+        <p><a href="mailto:starkroger346@gmail.com">starkroger346@gmail.com</a></p>
+      </div>
+
+      <!-- Messages are sent to your Formspree account -->
+      <form action="https://formspree.io/f/xojygedb" method="POST">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <p>© <span id="year">2026</span> Subhodip Shee</p>
+    <p>
+      <a href="https://github.com/SubhodipShee" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/subhodip-shee-a979b722b/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

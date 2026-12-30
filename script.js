@@ -1,103 +1,131 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Theme Switcher
-    const themeToggle = document.getElementById('theme-toggle');
-    const body = document.body;
-    const icon = themeToggle.querySelector('i');
+/*
+  This file makes the pages work. You don't need to change it to edit content.
+  Projects are in projects.js. Other text is in index.html.
+*/
 
-    // Check for saved theme
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    body.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
+// ---------- Small helpers ----------
 
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = body.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-    });
+// Makes a link, or nothing if the address is empty
+function makeLink(url, text, className) {
+  if (!url) return "";
+  return `<a class="${className}" href="${url}" target="_blank" rel="noopener">${text} <span aria-hidden="true">↗</span></a>`;
+}
 
-    function updateThemeIcon(theme) {
-        if (theme === 'dark') {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        } else {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-    }
+function makeTechList(tech) {
+  return `<ul class="tech">${tech.map(item => `<li>${item}</li>`).join("")}</ul>`;
+}
 
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinksList = document.querySelector('.nav-links');
+// ---------- Light / dark button ----------
 
-    if (menuToggle) {
-        menuToggle.addEventListener('click', () => {
-            navLinksList.classList.toggle('active');
-            const icon = menuToggle.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-    }
+const themeButton = document.getElementById("theme-button");
 
-    // Smooth scrolling for navigation links
-    const navLinks = document.querySelectorAll('.nav-links a, .btn-outline[href^="#"], .home-icon');
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            if (href && href.startsWith('#')) {
-                e.preventDefault();
-                
-                // Close mobile menu if open
-                if (navLinksList.classList.contains('active')) {
-                    navLinksList.classList.remove('active');
-                    const icon = menuToggle.querySelector('i');
-                    icon.classList.add('fa-bars');
-                    icon.classList.remove('fa-times');
-                }
-
-                const targetId = href.substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
-    // Scroll Reveal Animation (Simple version)
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('reveal');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(20px)';
-        section.style.transition = 'all 0.6s ease-out';
-        observer.observe(section);
-    });
-
-    // Add CSS for reveal
-    const style = document.createElement('style');
-    style.textContent = `
-        section.reveal {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-    `;
-    document.head.appendChild(style);
+themeButton.addEventListener("click", () => {
+  const page = document.documentElement;
+  const newTheme = page.dataset.theme === "dark" ? "light" : "dark";
+  page.dataset.theme = newTheme;
+  localStorage.setItem("theme", newTheme);
 });
+
+// ---------- Year in the footer ----------
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- Home page: large project rows ----------
+
+const featuredBox = document.getElementById("featured-projects");
+
+if (featuredBox) {
+  featuredBox.innerHTML = projects.filter(project => project.featured).map(project => `
+    <article class="feature">
+      <img src="${project.image}" alt="Screenshot of ${project.name}">
+      <div>
+        <p class="project-name">${project.name}</p>
+        <h3>${project.headline}</h3>
+        <p>${project.summary}</p>
+        ${makeTechList(project.tech)}
+        <div class="links">
+          ${project.caseStudy ? `<a class="button" href="project.html?id=${project.id}">Read case study</a>` : ""}
+          ${makeLink(project.demo, "Live demo", "text-link")}
+          ${makeLink(project.github, "Code", "text-link")}
+        </div>
+        ${project.demoNote ? `<p class="note">${project.demoNote}</p>` : ""}
+      </div>
+    </article>
+  `).join("");
+}
+
+// ---------- Home page: small project cards ----------
+
+const moreBox = document.getElementById("more-projects");
+
+if (moreBox) {
+  moreBox.innerHTML = projects.filter(project => !project.featured).map(project => `
+    <article class="card">
+      <img src="${project.image}" alt="Screenshot of ${project.name}" loading="lazy">
+      <p class="project-name">${project.name}</p>
+      <h3>${project.headline}</h3>
+      <p>${project.summary}</p>
+      ${makeTechList(project.tech)}
+      <div class="links">
+        ${project.caseStudy ? `<a class="text-link" href="project.html?id=${project.id}">Case study</a>` : ""}
+        ${makeLink(project.demo, "Live demo", "text-link")}
+        ${makeLink(project.github, "Code", "text-link")}
+      </div>
+      ${project.demoNote ? `<p class="note">${project.demoNote}</p>` : ""}
+    </article>
+  `).join("");
+}
+
+// ---------- Case study page (project.html) ----------
+
+const caseStudyBox = document.getElementById("case-study");
+
+if (caseStudyBox) {
+  const id = new URLSearchParams(location.search).get("id");
+  const project = projects.find(item => item.id === id);
+
+  if (project && project.caseStudy) {
+    const study = project.caseStudy;
+    document.title = `${project.name} | Subhodip Shee`;
+
+    caseStudyBox.innerHTML = `
+      <p class="project-name">${project.name}</p>
+      <h1>${project.headline}</h1>
+      <p class="lead">${project.summary}</p>
+      <div class="links">
+        ${makeLink(project.demo, "Live demo", "button")}
+        ${makeLink(project.github, "View code", "button button-quiet")}
+      </div>
+      ${project.demoNote ? `<p class="note">${project.demoNote}</p>` : ""}
+      <img class="case-image" src="${project.image}" alt="Screenshot of ${project.name}">
+
+      <section class="case-row">
+        <h2>The problem</h2>
+        <p class="lead">${study.problem}</p>
+      </section>
+
+      <section class="case-row">
+        <h2>How it works</h2>
+        <ol class="steps">${study.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+      </section>
+
+      <section class="case-row">
+        <h2>Key decisions</h2>
+        <div>${study.decisions.map(item => `
+          <div class="decision"><h3>${item.title}</h3><p>${item.text}</p></div>`).join("")}
+        </div>
+      </section>
+
+      <section class="case-row">
+        <h2>Built with</h2>
+        ${makeTechList(project.tech)}
+      </section>
+    `;
+  } else {
+    caseStudyBox.innerHTML = `
+      <h1>Project not found</h1>
+      <p class="lead">This link may be old. You can see all my projects on the home page.</p>
+      <div class="links"><a class="button" href="index.html#work">See my work</a></div>
+    `;
+  }
+}

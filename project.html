@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<!--
+  This one page shows the case study of every project.
+  The text comes from projects.js, so you don't need to edit this file.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study | Subhodip Shee</title>
+  <meta name="description" content="Project case study by Subhodip Shee, full-stack and AI engineer.">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="menu" aria-label="Main menu">
+      <a class="menu-name" href="index.html">Subhodip Shee</a>
+      <a href="index.html#work">All work</a>
+      <button id="theme-button" class="theme-button" type="button" aria-label="Switch between light and dark"></button>
+      <a class="menu-contact" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="case-study" class="case-study"></main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Subhodip Shee</p>
+    <p><a href="index.html#work">Back to all work</a></p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
